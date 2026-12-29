@@ -1,0 +1,18 @@
+GIXSS GLORY V5 — DASHBOARD ACCESS / FIX
+
+Dashboard files are included in BOTH locations:
+- templates/dashboard.html (served by the application)
+- dashboard.html (root-level compatibility copy)
+
+IMPORTANT:
+Do not open dashboard.html from the Android file manager / MT Manager using a content:// URL.
+The dashboard is an application page and calls backend APIs such as /api/auth/me and /api/stats.
+A local file preview cannot provide those APIs and a temporary content:// link can show
+ERR_FILE_NOT_FOUND if the file provider URI expires.
+
+After deploying this ZIP to Railway, open:
+https://YOUR-RAILWAY-DOMAIN.up.railway.app/dashboard
+
+The app also supports /dashboard.html.
+Keep the templates/ and assets/ folders beside app.py when deploying.
+Railway start command remains: python -u app.py

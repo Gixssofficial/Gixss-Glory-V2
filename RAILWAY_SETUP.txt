@@ -1,0 +1,35 @@
+GIXSS GLORY V5 + CRAFLAND — RAILWAY DEPLOYMENT
+
+1. Create a Railway project and deploy this project ZIP/source.
+2. Railway uses railway.json to install requirements.txt and run: python -u app.py
+3. In Railway service Variables, set ADMIN_PASSWORD to a strong private password.
+   The built-in admin username is: admin
+4. Generate a Railway public domain for the service.
+5. Attach a Railway Volume and mount it at: /data
+   Runtime data (users, teams, token cache, account uploads and other JSON state)
+   is stored under DATA_DIR. If DATA_DIR is not set, the app uses /data when it
+   exists and is writable; otherwise it falls back to the project directory.
+6. Optional: set DATA_DIR=/data explicitly in Variables.
+
+PORTABILITY
+- Railway's PORT is used automatically.
+- SERVER_PORT remains supported for Pterodactyl compatibility.
+- Python 3.11 is declared in runtime.txt.
+- Templates and assets remain in the project directory.
+
+CRAFLAND
+- Open the CRAFLAND tab inside the existing dashboard.
+- Upload a file named accounts.json (maximum 2 MB).
+- Supported content: JSON array of {"uid":"...","password":"...","region":"bd"}
+  objects, or one uid:password entry per line.
+- Each signed-in dashboard user gets a separate private file in
+  /data/craftland_accounts/<username>/accounts.json.
+- Account values are not returned to the browser after upload.
+- This integration currently provides authenticated upload and storage only;
+  the standalone source's Follow/Unfollow execution has not been connected to
+  the main dashboard.
+
+SECURITY
+- Never commit ADMIN_PASSWORD or account files.
+- Keep Railway Variables private.
+- Use a Railway Volume mounted at /data so uploaded files survive redeploys.

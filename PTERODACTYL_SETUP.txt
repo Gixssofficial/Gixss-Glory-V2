@@ -1,0 +1,18 @@
+GIXSS GLORY V5 - PTERODACTYL SETUP
+
+1. Create a Python 3.11 server in Pterodactyl.
+2. Upload and extract this ZIP into the server's root directory.
+3. Set the server allocation / primary port in Pterodactyl.
+4. Use this Startup Command:
+   pip install --no-cache-dir -r requirements.txt && python -u app.py
+5. Start the server. Open the server's allocated Network Address in a browser.
+
+NOTES
+- The app binds to 0.0.0.0 and now reads Pterodactyl's SERVER_PORT first,
+  then PORT, then falls back to 20000.
+- Keep the generated JSON data files and folders in the server root so state
+  persists between restarts.
+- Do not publish ADMIN_PASSWORD or other credentials. Set ADMIN_PASSWORD as
+  a Pterodactyl environment variable and use a strong private value.
+- This package changes deployment/port compatibility only; the game logic,
+  match settings, and existing limits are not intentionally changed.
